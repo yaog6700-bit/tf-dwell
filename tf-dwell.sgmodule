@@ -1,5 +1,7 @@
-#!name=Dwell TestFlight 名额
-#!desc=Dwell（ZyNMZ79h）有空位时通知，每 10 分钟查一次
+#!name=TestFlight 名额监控
+#!desc=监控自定义 TestFlight 链接，有空位时自动通知（支持完整链接或邀请码，多个用空格分隔）
+#!arguments=tf:ZyNMZ79h,cron:*/10 * * * *
+#!arguments-desc=tf: 填写 TestFlight 链接（如 https://testflight.apple.com/join/xxxxxxxx）或 8 位邀请码，多个用空格隔开\ncron: 检测频率 Cron 表达式（默认 */10 * * * * 每 10 分钟查一次）
 
 [Script]
-tf-dwell = type=cron,cronexp="*/10 * * * *",script-path=https://raw.githubusercontent.com/yaog6700-bit/tf-dwell/main/tf-dwell.js,wake-system=1,timeout=20
+tf-dwell = type=cron,cronexp="{{{cron}}}",script-path=https://raw.githubusercontent.com/yaog6700-bit/tf-dwell/main/tf-dwell.js,argument="{{{tf}}}",wake-system=1,timeout=30
